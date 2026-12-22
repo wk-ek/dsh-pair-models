@@ -1,0 +1,49 @@
+{
+  "name": "dsh-pair-models",
+  "version": "0.8.0",
+  "private": false,
+  "license": "MITNC-1.0",
+  "author": "小灰",
+  "type": "module",
+  "description": "Supervisor/executor skill with a composer executor picker, built-in supervisor model selector, tool guard, per-role token usage, and report-review tools for DeepSeek Harness",
+  "icon": "./icon.svg",
+  "meta": {
+    "title": "双模型主管-执行",
+    "description": "主管沿用 DSH 自带的会话模型选择框，执行模型在输入框下方新下拉框中选择；主管只规划验收，运行时限制其检索/读文件/代码/命令工具；执行报告按 handle 分页审阅。"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": ">=3.20.0 <4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "pair-usage.mjs",
+    "lib/client.js",
+    "lib/report-review.mjs",
+    "lib/supervisor-policy.mjs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "skills/**"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

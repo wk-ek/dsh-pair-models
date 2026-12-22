@@ -1,0 +1,4 @@
+{
+  "title": "Two-model supervisor",
+  "description": "Use DSH's built-in model selector for the supervisor and a new composer dropdown for the executor; the executor does the work through workflow."
+}

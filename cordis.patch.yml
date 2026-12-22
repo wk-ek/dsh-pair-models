@@ -1,0 +1,6 @@
+# 双模型主管-执行：插入一行插件，默认关闭（disabled: true）。
+# 在 设置 → 插件 里打开“双模型主管-执行”即可启用；关掉即完全不影响会话。
+- insert:
+    - id: pair-models
+      name: 'dsh-pair-models'
+      disabled: true
